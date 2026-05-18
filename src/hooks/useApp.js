@@ -56,19 +56,19 @@ export default function useApp() {
   async function reverseGeocoding(lat, lng) {
     // IF YOU ARE NOT USING PROXY, CHANGE BELOW URL TO REFLECT PATH TO geocodingproxy.php OR
     // COMMENT THIS VARIABLE OUT IF YOU ARE USING PROXY:
-    // const url = buildUrl('https://YOUR_DOMAIN.com/', {
-    //   path: 'proxy/geocodingproxy.php',
-    //   queryParams: { lat, lng }
-    // });
+    const url = buildUrl('https://reactweatherapp.com/', {
+      path: 'proxy/geocodingproxy.php',
+      queryParams: { lat, lng }
+    });
 
     // IF YOU ARE USING PROXY, COMMENT FOLLOWING VARIABLE OUT:
-    const url = buildUrl('https://maps.googleapis.com/', {
-      path: 'maps/api/geocode/json',
-      queryParams: {
-        key: API_KEY_GOOGLE,
-        latlng: [lat, lng]
-      }
-    });
+    // const url = buildUrl('https://maps.googleapis.com/', {
+    //   path: 'maps/api/geocode/json',
+    //   queryParams: {
+    //     key: API_KEY_GOOGLE,
+    //     latlng: [lat, lng]
+    //   }
+    // });
 
     window.history.replaceState(location.origin, document.title, location.origin);
 
@@ -117,19 +117,19 @@ export default function useApp() {
   async function handleAddressSearch(address) {
     // IF YOU ARE NOT USING PROXY, CHANGE BELOW URL TO REFLECT PATH TO geocodingproxy.php OR
     // COMMENT THIS VARIABLE OUT IF YOU ARE USING PROXY:
-    // const url = buildUrl('https://YOUR_DOMAIN.com/', {
-    //   path: 'proxy/geocodingproxy.php',
-    //   queryParams: { address }
-    // });
+    const url = buildUrl('https://reactweatherapp.com/', {
+      path: 'proxy/geocodingproxy.php',
+      queryParams: { address }
+    });
 
     // IF YOU ARE USING PROXY, COMMENT FOLLOWING VARIABLE OUT:
-    const url = buildUrl('https://maps.googleapis.com/', {
-      path: 'maps/api/geocode/json',
-      queryParams: {
-        address,
-        key: API_KEY_GOOGLE
-      }
-    });
+    // const url = buildUrl('https://maps.googleapis.com/', {
+    //   path: 'maps/api/geocode/json',
+    //   queryParams: {
+    //     address,
+    //     key: API_KEY_GOOGLE
+    //   }
+    // });
 
     resetStore();
 

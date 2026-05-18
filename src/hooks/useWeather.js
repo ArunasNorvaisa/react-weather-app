@@ -9,25 +9,25 @@ export default function useWeather() {
 
   // IF YOU ARE USING PROXY, COMMENT THE FOLLOWING 2 VARIABLES OUT:
   const API_KEY_OPENWEATHER = import.meta.env.VITE_API_KEY_OW;
-  const url = buildUrl('https://cors-anywhere.herokuapp.com/', {
-    path: 'https://api.openweathermap.org/data/2.5/onecall',
-    queryParams: {
-      exclude: 'minutely',
-      appid: API_KEY_OPENWEATHER,
-      lat: globalState.latitude,
-      lon: globalState.longitude
-    }
-  });
-
-  // IF YOU ARE USING PROXY, CHANGE BELOW URL TO REFLECT PATH TO weatherproxy.php AND
-  // unCOMMENT THIS VARIABLE OUT. IF YOU ARE NOT USING PROXY, LEAVE THEM COMMENTED:
-  // const url = buildUrl('https://YOUR_DOMAIN.com', {
-  //   path: '/proxy/weatherproxy.php',
+  // const url = buildUrl('https://cors-anywhere.herokuapp.com/', {
+  //   path: 'https://api.openweathermap.org/data/2.5/onecall',
   //   queryParams: {
+  //     exclude: 'minutely',
+  //     appid: API_KEY_OPENWEATHER,
   //     lat: globalState.latitude,
   //     lon: globalState.longitude
   //   }
   // });
+
+  // IF YOU ARE USING PROXY, CHANGE BELOW URL TO REFLECT PATH TO weatherproxy.php AND
+  // unCOMMENT THIS VARIABLE OUT. IF YOU ARE NOT USING PROXY, LEAVE THEM COMMENTED:
+  const url = buildUrl('https://reactweatherapp.com', {
+    path: '/proxy/weatherproxy.php',
+    queryParams: {
+      lat: globalState.latitude,
+      lon: globalState.longitude
+    }
+  });
 
   useEffect(() => {
     fetchWeather();
