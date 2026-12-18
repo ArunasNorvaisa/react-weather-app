@@ -1,83 +1,51 @@
-# Weather application
+# React Weather App
 
-<img src="https://arunas.org/2020_11_03_12_31_54_React_Weather_App_Opera.png" alt="React weather app" style="width:500px;margin:10px auto" />
+Shows the weather for your current location (browser geolocation → IP fallback), hourly for 48 h and daily for 3 days. Search for an address or click the map to look elsewhere.
 
-Weather app made with ReactJS. Automatically recognizes user's location, based on browser's settings or IP. Weather can
-be searched both by location on the map or entering city in the search bar.
+**Stack:** React 19 (+ React Compiler) · TypeScript 6 · Vite 8 · Tailwind CSS 4 · `@vis.gl/react-google-maps` · ESLint 10 (flat config) · Prettier · Vitest
 
-Made using React hooks (useState, useEffect, useContext) and React context (absolutely unnecessary for a small
-application like this, but it was fun to learn).
-
-### Version
-
-* 4.0.1
-
-### Demo
-
-* [https://reactweatherapp.com](https://reactweatherapp.com)
-
-### Usage:
+## Getting started
 
 ```sh
-$ git clone git@github.com:ArunasNorvaisa/react-weather-app.git
-$ cd react-weather-app
-$ npm i -d (OR $ yarn)
-$ touch .env
-$ touch ./proxy/env.json
+npm install
+cp .env.example .env      # then fill it in
+npm run dev
 ```
 
-* Get 2 (two) API keys from
-  [Google](https://developers.google.com/maps/documentation/javascript/get-api-key)
-  and 1 (one) from [Open Weather Map](https://openweathermap.org/api).
-* Update .env file in the project root (that was created at the previous step) directory with the following content:
+| Script              | What it does                           |
+| ------------------- | -------------------------------------- |
+| `npm run dev`       | Dev server                             |
+| `npm run build`     | Typecheck, then production build       |
+| `npm run typecheck` | `tsc --noEmit`                         |
+| `npm run lint`      | ESLint                                 |
+| `npm run format`    | Prettier (also sorts Tailwind classes) |
+| `npm test`          | Vitest                                 |
 
-> VITE_API_KEY_GOOGLE_GEOCODING = YOUR_GOOGLE_GEOCODING_API_KEY<br>
-> VITE_API_KEY_GOOGLE_MAPS = YOUR_GOOGLE_MAPS_API_KEY<br>
-> VITE_API_KEY_OW = YOUR_OPENWEATHERMAP_API_KEY<br>
-> VITE_HTML_TITLE = "React Weather App"
+## Configuration
 
-This will prevent keys to be uploaded to the git repository, however anyone
-with at least half of the brain still be able to see them in plain text.
+| Variable                   | Purpose                                                                    |
+| -------------------------- | -------------------------------------------------------------------------- |
+| `VITE_API_KEY_GOOGLE_MAPS` | Browser key for the map. Restrict it by HTTP referrer.                     |
+| `VITE_PROXY_BASE_URL`      | Where the PHP proxy lives. Defaults to `https://reactweatherapp.com/proxy` |
+| `VITE_HTML_TITLE`          | Page title                                                                 |
 
-##### If (and ONLY if) you care about security of your API keys:
+Anything prefixed `VITE_` is embedded in the public bundle. Secret keys (OpenWeather, Google Geocoding, ipgeolocation.io) belong **only** in the proxy's `env.json`.
 
-We'll be using 2 PHP proxies to access the Openweathermap and Google geocoding
-services from the backend, so the keys wouldn't be exposed to anyone who
-knows how to use browser's dev tools.
+## The proxy (`public/proxy`)
 
-* Update ./proxy/env.json file with the following content (please note the
-  quotes - they are required here, unlike in `.env`):
+Small PHP scripts that add the secret keys server-side. Copy `env.example.json` to `env.json` and fill it in.
 
-```sh
-{
-  "API_KEY_GOOGLE_GEOCODING" = "YOUR_GOOGLE_GEOCODING_API_KEY"
-  "API_KEY_OW": "YOUR_OPENWEATHERMAP_API_KEY"
-}
+> ⚠️ Vite copies everything in `public/` into `dist/`, so `public/proxy/env.json` ends up in the build output. Don't upload it with the front-end: keep `env.json` on the server outside the web root and change the path at the top of each PHP file.
+
+The weather proxy calls **One Call API 3.0** (2.5 has been retired). It needs an OpenWeather "One Call by Call" subscription (free tier available).
+
+## Project layout
+
 ```
-
-* Update ./proxy/.htaccess file to reflect your referring domain.
-* Read comments in /hooks/useWeather.js and /hooks/useApp.js to either
-  enable or disable proxy.
-
-### Run your App:
-
- ```sh
- $ npm run vite (OR $yarn run vite)
- ```
-
-App will be accessible at `http://localhost:5173`
-
-### Build your App:
-
-```sh
-$ npm run build (OR $yarn run build)
+src/
+  components/   UI (Tailwind utility classes only, no CSS files besides index.css)
+  hooks/useApp  initial location detection, address search, map click
+  lib/          api (fetch wrapper), location (geocoding), weather (cache for use()), format (+tests)
+  store.ts      context + useStore;  StoreProvider.tsx holds the state
+  index.css     Tailwind import, theme (fonts, keyframes)
 ```
-
-* Open /dist/index.html in your browser and, if everything works as intended,
-* Upload contents of DIST folder to your hosting provider.
-
-### Support:
-
-* Star the repo
-* Create PR and make it better
-* Say 'hello' - hello@reactweatherapp.com
